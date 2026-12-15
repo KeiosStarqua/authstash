@@ -87,6 +87,18 @@ authstash kiro next
 
 Restart Kiro CLI sessions after switching so they pick up the new token.
 
+### Codex CLI
+
+```bash
+authstash codex save work
+authstash codex add personal   # codex logout + codex login, then save
+authstash codex list
+authstash codex next
+```
+
+Profiles live under `~/.codex/accounts/` (or `$CODEX_HOME/accounts/` when
+`CODEX_HOME` is set). Restart running Codex sessions after switching.
+
 ## Commands (same across all tools)
 
 | Command | Description |
@@ -109,6 +121,7 @@ Flag: `--json` for machine-readable output.
 |------|----|---------------------|-------------------------|
 | Grok CLI | `grok` | `~/.grok/auth.json` | yes, via `grok login` / `grok logout` |
 | Kiro CLI | `kiro` | `~/.local/share/kiro-cli/data.sqlite3` (tables `auth_kv` + auth rows of `state`; macOS: `~/Library/Application Support/kiro-cli/`) | no — sign in manually, then run `save` |
+| Codex CLI | `codex` | `~/.codex/auth.json` (or `$CODEX_HOME/auth.json`) | yes, via `codex login` / `codex logout` |
 
 ## How it works (Grok example)
 

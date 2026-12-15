@@ -12,7 +12,8 @@
  *
  * Tools:
  *   grok    Grok CLI      (~/.grok/auth.json)
- *   kiro    Kiro CLI      (~/.aws/sso/cache/kiro-auth-token.json)
+ *   kiro    Kiro CLI      (~/.local/share/kiro-cli/data.sqlite3)
+ *   codex   Codex CLI     (~/.codex/auth.json or $CODEX_HOME/auth.json)
  *
  * Commands (same across all tools):
  *   list | current | save [name] | use <name> | next |
@@ -35,10 +36,12 @@ import {
 } from "./core.js";
 import { grokTool } from "./tools/grok.js";
 import { kiroTool } from "./tools/kiro.js";
+import { codexTool } from "./tools/codex.js";
 
 const TOOLS: Record<string, ToolAdapter> = {
   grok: grokTool,
   kiro: kiroTool,
+  codex: codexTool,
 };
 
 const jsonOut = process.argv.includes("--json");

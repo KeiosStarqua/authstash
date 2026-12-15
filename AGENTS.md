@@ -42,6 +42,7 @@ and JSON/human output are already shared.
 |------|----|---------------------|-------------------|
 | Grok CLI | `grok` | `~/.grok/auth.json` | yes, via `grok login` / `grok logout` |
 | Kiro CLI | `kiro` | `~/.local/share/kiro-cli/data.sqlite3` (tables `auth_kv` + auth rows of `state`; macOS: `~/Library/Application Support/kiro-cli/`) | no — Kiro's OAuth/SSO sign-in is browser-driven; `add` prints manual sign-in instructions, then the user runs `save` |
+| Codex CLI | `codex` | `~/.codex/auth.json` (or `$CODEX_HOME/auth.json`) | yes, via `codex login` / `codex logout` |
 
 Kiro does **not** store auth under `~/.kiro`, and (as of kiro-cli 2.22)
 no longer reads `~/.aws/sso/cache/kiro-auth-token.json` either. The
